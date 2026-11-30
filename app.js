@@ -116,6 +116,9 @@ const app = {
         document.documentElement.style.setProperty('--accent', step.color === '#fbbc04' ? '#e0a100' : step.color);
         document.getElementById('progress-bar').style.width = (idx / (this.steps.length - 1)) * 100 + '%';
 
+        // Weiter/Zurück am Ende der Seite statt fest unten (mehr Platz auf dem iPad)
+        const fn = document.getElementById('footer-nav');
+        (view.querySelector('.interactive-area') || view).appendChild(fn);
         document.getElementById('footer-hint').innerHTML = (modules[step.id] && modules[step.id].hint) || '';
         document.getElementById('prev-btn').hidden = idx === 0;
         document.getElementById('next-btn').hidden = idx === this.steps.length - 1;
